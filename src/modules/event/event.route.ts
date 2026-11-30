@@ -31,4 +31,11 @@ router.patch(
   eventController.updateEvent
 );
 
+router.delete(
+  "/:id",
+  authMiddleware,
+  authorizeRoles("organizer"),
+  eventController.deleteEvent
+);
+
 export default router;

@@ -3,6 +3,7 @@ import { RequestHandler } from "express";
 import { eventService } from "./event.service.js";
 import { CreateEventInput, UpdateEventInput } from "./event.validation.js";
 import AppError from "../../utils/AppError.js";
+import { eventRepository } from "./event.repository.js";
 
 const createEvent: RequestHandler = async (req, res) => {
   if (!req.user) {
@@ -80,10 +81,31 @@ const updateEvent: RequestHandler = async (req, res) => {
   });
 };
 
+const deleteEvent: RequestHandler = async (req, res) => {
+  if (!req.user) {
+    throw new AppError(401, "Unauthorized");
+  }
+
+  const eventId = Number(req.params.id);
+
+  if (!Number.isInteger(eventId) || eventId <= 0) {
+    throw new AppError(400, "Invalid event ID");
+  }
+
+  await eventService.deleteEvent(eventId, req.user.id);
+
+  res.status(200).json({
+    success: true,
+    message: "Event deleted successfully",
+    data: null
+  });
+};
+
 
 export const eventController = {
   createEvent,
   getAllEvents,
   getSingleEvent,
-  updateEvent
+  updateEvent,
+  deleteEvent
 };

@@ -45,10 +45,29 @@ const updateEvent = async (
   return result.data;
 };
 
+const deleteEvent = async (id: number, organizerId: number) => {
+  const result = await eventRepository.deleteEvent(id, organizerId);
+
+  if (result.status === "not_found") {
+    throw new AppError(404, "Event not found");
+  }
+
+  if (result.status === "forbidden") {
+    throw new AppError(403, "You are not authorized to delete this event");
+  }
+
+  if (result.status === "has_confirmed_bookings") {
+    throw new AppError(400, "Cannot delete event with confirmed bookings");
+  }
+
+  return result;
+};
+
 
 export const eventService = {
   createEvent,
   getAllEvents,
   getSingleEvent,
-  updateEvent
+  updateEvent,
+  deleteEvent
 };

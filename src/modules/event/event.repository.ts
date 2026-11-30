@@ -186,9 +186,72 @@ const updateEvent = async (
   }
 };
 
+type DeleteEventResult =
+  | { status: "not_found" }
+  | { status: "forbidden" }
+  | { status: "has_confirmed_bookings" }
+  | { status: "deleted" };
+
+const deleteEvent = async (
+  id: number,
+  organizerId: number
+): Promise<DeleteEventResult> => {
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+
+    const eventResult = await client.query<IEvent>(
+      "SELECT * FROM events WHERE id = $1 FOR UPDATE",
+      [id]
+    );
+
+    const event = eventResult.rows[0];
+
+    if (!event) {
+      await client.query("ROLLBACK");
+      return { status: "not_found" };
+    }
+
+    if (event.organizer_id !== organizerId) {
+      await client.query("ROLLBACK");
+      return { status: "forbidden" };
+    }
+
+    const bookingResult = await client.query<{ exists: boolean }>(
+      `SELECT EXISTS (
+        SELECT 1
+        FROM bookings
+        WHERE event_id = $1 AND status = 'confirmed'
+      ) AS exists`,
+      [id]
+    );
+
+    if (bookingResult.rows[0].exists) {
+      await client.query("ROLLBACK");
+      return { status: "has_confirmed_bookings" };
+    }
+
+    await client.query(
+      "DELETE FROM events WHERE id = $1",
+      [id]
+    );
+
+    await client.query("COMMIT");
+
+    return { status: "deleted" };
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+};
+
 export const eventRepository = {
   createEvent,
   getAllEvents,
   getSingleEvent,
-  updateEvent
+  updateEvent,
+  deleteEvent
 };
