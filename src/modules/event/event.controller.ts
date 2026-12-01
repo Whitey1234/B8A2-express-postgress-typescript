@@ -3,7 +3,7 @@ import { RequestHandler } from "express";
 import { eventService } from "./event.service.js";
 import { CreateEventInput, UpdateEventInput } from "./event.validation.js";
 import AppError from "../../utils/AppError.js";
-import { eventRepository } from "./event.repository.js";
+
 
 const createEvent: RequestHandler = async (req, res) => {
   if (!req.user) {
