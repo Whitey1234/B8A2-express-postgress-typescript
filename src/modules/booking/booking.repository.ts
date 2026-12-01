@@ -1,5 +1,5 @@
 import pool from "../../config/db.js";
-import { IBooking, IEvent, IUserBooking } from "../../types/index.js";
+import { IBooking, IUserBooking } from "../../types/index.js";
 import { CreateBookingInput } from "./booking.validation.js";
 
 interface BookingEvent {

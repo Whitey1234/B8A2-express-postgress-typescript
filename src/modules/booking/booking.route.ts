@@ -9,8 +9,9 @@ const router = Router();
 
 router.post(
   "/",
-  authorizeRoles("attendee", "organizer"),
+  
   authMiddleware,
+  authorizeRoles("attendee", "organizer"),
   validateRequest(createBookingValidation),
   bookingController.createBooking
 );
