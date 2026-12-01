@@ -9,6 +9,9 @@ Built with **Node.js, TypeScript, Express.js, and PostgreSQL**, following a modu
 - **Live API:** https://b8a2-express-postgress-typescript.onrender.com/
 - **GitHub Repository:** https://github.com/Whitey1234/B8A2-express-postgress-typescript
 
+**Interview Video Link:** https://drive.google.com/file/d/1oAvssBRZlYaSIKWO7CYNmcnGroEhUGEJ/view?usp=drive_link
+
+
 ### API Status
 
 The root endpoint returns:
@@ -680,7 +683,7 @@ https://github.com/Whitey1234/B8A2-express-postgress-typescript
 
 ## Interview Video
 
-**Interview Video Link:** [interview video URL  TODO]
+**Interview Video Link:** https://drive.google.com/file/d/1oAvssBRZlYaSIKWO7CYNmcnGroEhUGEJ/view?usp=drive_link
 
 ## Author
 
