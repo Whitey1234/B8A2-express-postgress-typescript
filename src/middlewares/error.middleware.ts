@@ -12,6 +12,7 @@ const errorHandler: ErrorRequestHandler = (
     next(error);
     return;
   }
+  console.error(error);
 
   if (error instanceof AppError) {
     res.status(error.statusCode).json({
